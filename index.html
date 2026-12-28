@@ -472,5 +472,23 @@
       });
     }
   </script>
+    <!-- RODAPÉ E POLÍTICA DE PRIVACIDADE (CONFORMIDADE LGPD / ANÚNCIOS) -->
+  <footer style="margin-top: 32px; padding: 18px 0; border-top: 2px solid #e0e0e0; text-align: center; font-size: 0.85rem; color: #555555;">
+    <p style="margin-bottom: 8px;"><strong>Calculadora de Depósito e Logística</strong> &copy; 2026 — Ferramenta gratuita para uso operacional.</p>
+    <p>
+      <a href="#privacidade" onclick="document.getElementById('modal-privacidade').style.display='block'; return false;" style="color: #000000; font-weight: bold; text-decoration: underline;">Política de Privacidade e Termos de Uso</a>
+    </p>
+  </footer>
+
+  <!-- JANELA DE POLÍTICA DE PRIVACIDADE -->
+  <div id="modal-privacidade" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.75); z-index: 9999; padding: 16px; overflow-y: auto;">
+    <div style="background: #ffffff; color: #000000; max-width: 500px; margin: 20px auto; padding: 20px; border: 2px solid #000000; border-radius: 8px; text-align: left; font-size: 0.92rem; line-height: 1.5;">
+      <h2 style="font-size: 1.2rem; margin-bottom: 12px;">Política de Privacidade e Termos de Uso</h2>
+      <p style="margin-bottom: 10px;"><strong>1. Dados de Cálculo:</strong> Todos os valores inseridos nas calculadoras de Separação e Conferência são processados localmente no navegador do usuário e não são armazenados nem enviados a servidores externos.</p>
+      <p style="margin-bottom: 10px;"><strong>2. Estatísticas de Acesso e Cookies:</strong> Este site utiliza o Google Analytics para medir estatísticas anônimas de acesso (como páginas visitadas e tipo de dispositivo) e poderá utilizar cookies de parceiros de publicidade para exibir anúncios relevantes.</p>
+      <p style="margin-bottom: 10px;"><strong>3. Isenção de Responsabilidade:</strong> Esta ferramenta tem caráter auxiliar para agilizar contagens operacionais. Recomenda-se sempre a conferência física final conforme os procedimentos internos da sua empresa.</p>
+      <button type="button" onclick="document.getElementById('modal-privacidade').style.display='none';" style="width: 100%; padding: 12px; margin-top: 10px; font-weight: bold; text-transform: uppercase; background-color: #ffe600; color: #000000; border: 2px solid #000000; border-radius: 8px; cursor: pointer;">FECHAR</button>
+    </div>
+  </div>
 </body>
 </html>
