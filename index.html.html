@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Separação e Conferência</title>
+  <title>Calculadora de Depósito e Logística | Separação e Conferência de Paletes</title>
+  <meta name="description" content="Calculadora gratuita para auxiliares de depósito, almoxarifado e logística. Calcule rapidamente separação de caixas, avulsos e conferência de paletes por lastro e altura.">
+  <meta name="theme-color" content="#ff6b00">
   <style>
     * {
       box-sizing: border-box;
@@ -16,17 +18,18 @@
       background-color: #ffffff;
       color: #000000;
       padding: 12px;
-      max-width: 480px;
+      max-width: 500px;
       margin: 0 auto;
+      line-height: 1.4;
     }
 
-    /* Barra de Abas */
+    /* Barra de Abas Padronizada */
     .tabs {
       display: flex;
       gap: 8px;
       margin-bottom: 20px;
       border-bottom: 2px solid #e0e0e0;
-      padding-bottom: 10px;
+      padding-bottom: 12px;
     }
 
     .tab-btn {
@@ -35,21 +38,19 @@
       font-size: 1.05rem;
       font-weight: bold;
       text-transform: uppercase;
-      border: 2px solid #999999;
+      border: 2px solid #888888;
       border-radius: 8px;
       background-color: #f4f4f4;
-      color: #444444;
+      color: #333333;
       cursor: pointer;
     }
 
-    /* Cor ativa da Aba Separação (Amarelo) */
     .tab-btn.active-sep {
       background-color: #ffe600;
       color: #000000;
       border-color: #000000;
     }
 
-    /* Cor ativa da Aba Conferência (Laranja) */
     .tab-btn.active-conf {
       background-color: #ff6b00;
       color: #000000;
@@ -64,6 +65,7 @@
       display: block;
     }
 
+    /* Título Padronizado (Estilo Título em ambas) */
     h1 {
       font-size: 1.55rem;
       font-weight: bold;
@@ -84,7 +86,7 @@
       color: #000000;
     }
 
-    /* Inputs */
+    /* Inputs Padronizados (Borda preta forte e alinhamento à esquerda) */
     input[type="number"] {
       width: 100%;
       padding: 12px 14px;
@@ -94,17 +96,18 @@
       color: #000000;
       border: 2px solid #000000;
       border-radius: 8px;
+      text-align: left;
     }
 
-    /* Estilo específico dos inputs na Separação (borda cinza arredondada igual ao print) */
-    #separacao input[type="number"] {
-      border: 1.5px solid #888888;
-      text-align: center;
-    }
-
-    #separacao #sep-capacidade {
-      text-align: center;
+    input[type="number"]::placeholder {
+      color: #777777;
       font-weight: normal;
+      font-size: 1.1rem;
+    }
+
+    input[type="number"]:focus {
+      outline: none;
+      background-color: #fffdf0;
     }
 
     /* Linha das 3 notas lado a lado */
@@ -119,6 +122,7 @@
     .notas-row input {
       flex: 1;
       min-width: 0;
+      text-align: center;
     }
 
     .notas-row span {
@@ -127,41 +131,13 @@
       color: #000000;
     }
 
-    /* Botões Amarelos (Separação) */
-    .btn-yellow-full {
-      width: 100%;
-      padding: 16px;
-      font-size: 1.2rem;
-      font-weight: bold;
-      text-transform: uppercase;
-      background-color: #ffe600;
-      color: #000000;
-      border: 1.5px solid #666666;
-      border-radius: 8px;
-      cursor: pointer;
-      margin-top: 6px;
-      margin-bottom: 14px;
-    }
-
-    .btn-yellow-small {
-      padding: 10px 20px;
-      font-size: 1rem;
-      font-weight: bold;
-      background-color: #ffe600;
-      color: #000000;
-      border: 1.5px solid #666666;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    /* Botões Laranjas (Conferência) */
-    .btn-orange-full {
+    /* Botões Padronizados */
+    .btn-full {
       width: 100%;
       padding: 16px;
       font-size: 1.15rem;
       font-weight: bold;
       text-transform: uppercase;
-      background-color: #ff6b00;
       color: #000000;
       border: 2px solid #000000;
       border-radius: 8px;
@@ -170,19 +146,53 @@
       margin-bottom: 16px;
     }
 
-    .btn-orange-small {
+    .btn-small {
       padding: 12px 18px;
       font-size: 0.95rem;
       font-weight: bold;
       text-transform: uppercase;
-      background-color: #ff6b00;
       color: #000000;
       border: 2px solid #000000;
       border-radius: 8px;
       cursor: pointer;
     }
 
-    /* Caixa de Resultados (Fundo bege claro com borda preta igual ao print) */
+    .btn-yellow {
+      background-color: #ffe600;
+    }
+
+    .btn-yellow:active {
+      background-color: #e6cf00;
+    }
+
+    .btn-orange {
+      background-color: #ff6b00;
+    }
+
+    .btn-orange:active {
+      background-color: #e05e00;
+    }
+
+    .btn-copy {
+      background-color: #ffffff;
+      color: #000000;
+      border: 2px solid #000000;
+      padding: 12px 16px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .action-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Caixa de Resultados Fixa e Padronizada */
     .results-box {
       padding: 16px 18px;
       background-color: #faf6f0;
@@ -208,6 +218,41 @@
     .result-sub:last-child {
       margin-bottom: 0;
     }
+
+    /* Guia Prático abaixo da calculadora (Para SEO e AdSense) */
+    .guide-section {
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 2px solid #e0e0e0;
+      color: #222222;
+      font-size: 0.98rem;
+    }
+
+    .guide-section h2 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      color: #000000;
+    }
+
+    .guide-section h3 {
+      font-size: 1.08rem;
+      margin-top: 16px;
+      margin-bottom: 6px;
+      color: #000000;
+    }
+
+    .guide-section p {
+      margin-bottom: 12px;
+    }
+
+    .guide-section ul {
+      margin-left: 20px;
+      margin-bottom: 12px;
+    }
+
+    .guide-section li {
+      margin-bottom: 6px;
+    }
   </style>
 </head>
 <body>
@@ -225,13 +270,13 @@
     <div class="form-group">
       <label>Quantidades das notas</label>
       <div class="notas-row">
-        <input type="number" class="nota-input" inputmode="numeric">
+        <input type="number" class="nota-input" inputmode="numeric" placeholder="Ex.: 30">
         <span>+</span>
-        <input type="number" class="nota-input" inputmode="numeric">
+        <input type="number" class="nota-input" inputmode="numeric" placeholder="Ex.: 15">
         <span>+</span>
-        <input type="number" class="nota-input" inputmode="numeric">
+        <input type="number" class="nota-input" inputmode="numeric" placeholder="0">
       </div>
-      <button type="button" class="btn-yellow-small" onclick="limparNotas()">Limpar</button>
+      <button type="button" class="btn-small btn-yellow" onclick="limparNotas()">LIMPAR NOTAS</button>
     </div>
 
     <div class="form-group">
@@ -239,47 +284,50 @@
       <input type="number" id="sep-capacidade" inputmode="numeric" placeholder="Ex.: 27">
     </div>
 
-    <button type="button" class="btn-yellow-full" onclick="calcularSeparacao()">CALCULAR</button>
+    <button type="button" class="btn-full btn-yellow" onclick="calcularSeparacao()">CALCULAR</button>
 
-    <div class="results-box" id="sep-results" style="display: none;">
+    <div class="results-box">
       <div class="result-main">Total de unidades: <span id="sep-total-unidades">0</span></div>
       <div class="result-sub">Qtd. de caixas: <span id="sep-qtd-caixas">0</span></div>
       <div class="result-sub">Qtd. de avulsos: <span id="sep-qtd-avulsos">0</span></div>
     </div>
 
-    <button type="button" class="btn-yellow-small" onclick="proximoSeparacao()">PRÓXIMO</button>
+    <div class="action-row">
+      <button type="button" class="btn-small btn-yellow" onclick="proximoSeparacao()">PRÓXIMO</button>
+      <button type="button" class="btn-copy" onclick="copiarResultado('separacao', this)">COPIAR RESULTADO</button>
+    </div>
   </div>
 
   <!-- ================= ABA 2: CONFERÊNCIA ================= -->
   <div id="conferencia" class="tab-content">
-    <h1 style="text-transform: uppercase;">Conferência de Paletes</h1>
+    <h1>Conferência de Paletes</h1>
 
     <div class="form-group">
       <label for="conf-empilhadas">Caixas empilhadas (altura / linhas)</label>
-      <input type="number" id="conf-empilhadas" inputmode="numeric">
+      <input type="number" id="conf-empilhadas" inputmode="numeric" placeholder="Ex.: 5">
     </div>
 
     <div class="form-group">
       <label for="conf-lastro">Caixas por linha (lastro)</label>
-      <input type="number" id="conf-lastro" inputmode="numeric">
+      <input type="number" id="conf-lastro" inputmode="numeric" placeholder="Ex.: 8">
     </div>
 
     <div class="form-group">
       <label for="conf-unidades-caixa">Unidades dentro da caixa</label>
-      <input type="number" id="conf-unidades-caixa" inputmode="numeric">
+      <input type="number" id="conf-unidades-caixa" inputmode="numeric" placeholder="Ex.: 12">
     </div>
 
     <div class="form-group">
       <label for="conf-caixas-avulsas">Caixas avulsas (linha incompleta)</label>
-      <input type="number" id="conf-caixas-avulsas" inputmode="numeric">
+      <input type="number" id="conf-caixas-avulsas" inputmode="numeric" placeholder="0">
     </div>
 
     <div class="form-group">
       <label for="conf-avulsos">Livros / kits avulsos</label>
-      <input type="number" id="conf-avulsos" inputmode="numeric">
+      <input type="number" id="conf-avulsos" inputmode="numeric" placeholder="0">
     </div>
 
-    <button type="button" class="btn-orange-full" onclick="calcularConferencia()">CALCULAR</button>
+    <button type="button" class="btn-full btn-orange" onclick="calcularConferencia()">CALCULAR</button>
 
     <div class="results-box">
       <div class="result-main">Total de unidades: <span id="conf-total-unidades">0</span></div>
@@ -287,11 +335,36 @@
       <div class="result-sub">Qtd. de avulsos: <span id="conf-qtd-avulsos">0</span></div>
     </div>
 
-    <button type="button" class="btn-orange-small" onclick="limparConferencia()">LIMPAR / PRÓXIMO</button>
+    <div class="action-row">
+      <button type="button" class="btn-small btn-orange" onclick="limparConferencia()">LIMPAR / PRÓXIMO</button>
+      <button type="button" class="btn-copy" onclick="copiarResultado('conferencia', this)">COPIAR RESULTADO</button>
+    </div>
   </div>
 
+  <!-- GUIA PRÁTICO PARA OPERADORES E BUSCADORES (SEO) -->
+  <section class="guide-section">
+    <h2>Como usar a Calculadora de Depósito e Logística</h2>
+    <p>Esta ferramenta gratuita foi desenvolvida para agilizar a rotina de auxiliares de depósito, conferentes, estoquistas e operadores de almoxarifado durante o recebimento e a expedição de mercadorias.</p>
+
+    <h3>1. Separação de Caixas</h3>
+    <p>Ideal para transformar a quantidade total de itens pedidos nas notas fiscais em volumes fechados e unidades soltas:</p>
+    <ul>
+      <li><strong>Quantidades das notas:</strong> Digite os valores de até três notas ou pedidos para somar automaticamente.</li>
+      <li><strong>Capacidade da caixa:</strong> Informe quantas unidades cabem dentro de uma caixa padrão fechada.</li>
+      <li><strong>Resultado:</strong> O sistema mostra o total de unidades, quantas caixas fechadas você deve pegar e quantas unidades avulsas completam o pedido.</li>
+    </ul>
+
+    <h3>2. Conferência de Paletes (Lastro x Altura)</h3>
+    <p>Facilita o inventário e a conferência cega de paletes fechados ou mistos sem precisar desmontar a carga:</p>
+    <ul>
+      <li><strong>Caixas empilhadas (altura):</strong> Conte quantas camadas de caixas existem de baixo para cima.</li>
+      <li><strong>Caixas por linha (lastro):</strong> Conte quantas caixas formam a base de uma única camada.</li>
+      <li><strong>Unidades dentro da caixa:</strong> Informe a quantidade padrão de itens por caixa fechada.</li>
+      <li><strong>Avulsos:</strong> Adicione caixas que sobraram no topo (linha incompleta) e unidades soltas fora das caixas.</li>
+    </ul>
+  </section>
+
   <script>
-    // Troca de Abas mantendo as cores originais de cada tela
     function abrirAba(aba) {
       const tabSep = document.getElementById('separacao');
       const tabConf = document.getElementById('conferencia');
@@ -311,7 +384,6 @@
       }
     }
 
-    // Lógica Aba 1: Separação
     function limparNotas() {
       document.querySelectorAll('.nota-input').forEach(input => input.value = '');
     }
@@ -336,19 +408,16 @@
       document.getElementById('sep-total-unidades').textContent = totalUnidades;
       document.getElementById('sep-qtd-caixas').textContent = caixas;
       document.getElementById('sep-qtd-avulsos').textContent = avulsos;
-      document.getElementById('sep-results').style.display = 'block';
     }
 
     function proximoSeparacao() {
       limparNotas();
       document.getElementById('sep-capacidade').value = '';
-      document.getElementById('sep-results').style.display = 'none';
       document.getElementById('sep-total-unidades').textContent = '0';
       document.getElementById('sep-qtd-caixas').textContent = '0';
       document.getElementById('sep-qtd-avulsos').textContent = '0';
     }
 
-    // Lógica Aba 2: Conferência
     function calcularConferencia() {
       const empilhadas = Number(document.getElementById('conf-empilhadas').value) || 0;
       const lastro = Number(document.getElementById('conf-lastro').value) || 0;
@@ -373,6 +442,27 @@
       document.getElementById('conf-total-unidades').textContent = '0';
       document.getElementById('conf-total-caixas').textContent = '0';
       document.getElementById('conf-qtd-avulsos').textContent = '0';
+    }
+
+    function copiarResultado(tipo, botao) {
+      let texto = '';
+      if (tipo === 'separacao') {
+        const total = document.getElementById('sep-total-unidades').textContent;
+        const caixas = document.getElementById('sep-qtd-caixas').textContent;
+        const avulsos = document.getElementById('sep-qtd-avulsos').textContent;
+        texto = `Separação: ${total} un. (${caixas} caixas + ${avulsos} avulsos)`;
+      } else {
+        const total = document.getElementById('conf-total-unidades').textContent;
+        const caixas = document.getElementById('conf-total-caixas').textContent;
+        const avulsos = document.getElementById('conf-qtd-avulsos').textContent;
+        texto = `Conferência: ${total} un. (${caixas} caixas + ${avulsos} avulsos)`;
+      }
+
+      navigator.clipboard.writeText(texto).then(() => {
+        const original = botao.textContent;
+        botao.textContent = 'COPIADO!';
+        setTimeout(() => botao.textContent = original, 1500);
+      });
     }
   </script>
 </body>
