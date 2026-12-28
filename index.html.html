@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Separação e Conferência</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #000000;
+      padding: 12px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Barra de Abas */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #e0e0e0;
+      padding-bottom: 10px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 14px 8px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      border: 2px solid #999999;
+      border-radius: 8px;
+      background-color: #f4f4f4;
+      color: #444444;
+      cursor: pointer;
+    }
+
+    /* Cor ativa da Aba Separação (Amarelo) */
+    .tab-btn.active-sep {
+      background-color: #ffe600;
+      color: #000000;
+      border-color: #000000;
+    }
+
+    /* Cor ativa da Aba Conferência (Laranja) */
+    .tab-btn.active-conf {
+      background-color: #ff6b00;
+      color: #000000;
+      border-color: #000000;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 20px;
+      color: #000000;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 1rem;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #000000;
+    }
+
+    /* Inputs */
+    input[type="number"] {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1.25rem;
+      font-weight: bold;
+      background-color: #ffffff;
+      color: #000000;
+      border: 2px solid #000000;
+      border-radius: 8px;
+    }
+
+    /* Estilo específico dos inputs na Separação (borda cinza arredondada igual ao print) */
+    #separacao input[type="number"] {
+      border: 1.5px solid #888888;
+      text-align: center;
+    }
+
+    #separacao #sep-capacidade {
+      text-align: center;
+      font-weight: normal;
+    }
+
+    /* Linha das 3 notas lado a lado */
+    .notas-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .notas-row input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .notas-row span {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #000000;
+    }
+
+    /* Botões Amarelos (Separação) */
+    .btn-yellow-full {
+      width: 100%;
+      padding: 16px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      background-color: #ffe600;
+      color: #000000;
+      border: 1.5px solid #666666;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 6px;
+      margin-bottom: 14px;
+    }
+
+    .btn-yellow-small {
+      padding: 10px 20px;
+      font-size: 1rem;
+      font-weight: bold;
+      background-color: #ffe600;
+      color: #000000;
+      border: 1.5px solid #666666;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Botões Laranjas (Conferência) */
+    .btn-orange-full {
+      width: 100%;
+      padding: 16px;
+      font-size: 1.15rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      background-color: #ff6b00;
+      color: #000000;
+      border: 2px solid #000000;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 4px;
+      margin-bottom: 16px;
+    }
+
+    .btn-orange-small {
+      padding: 12px 18px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      background-color: #ff6b00;
+      color: #000000;
+      border: 2px solid #000000;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Caixa de Resultados (Fundo bege claro com borda preta igual ao print) */
+    .results-box {
+      padding: 16px 18px;
+      background-color: #faf6f0;
+      border: 2px solid #000000;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .result-main {
+      font-size: 1.35rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #000000;
+    }
+
+    .result-sub {
+      font-size: 1.05rem;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #000000;
+    }
+
+    .result-sub:last-child {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ABAS SUPERIORES -->
+  <div class="tabs">
+    <button id="btn-tab-sep" class="tab-btn active-sep" onclick="abrirAba('separacao')">Separação</button>
+    <button id="btn-tab-conf" class="tab-btn" onclick="abrirAba('conferencia')">Conferência</button>
+  </div>
+
+  <!-- ================= ABA 1: SEPARAÇÃO ================= -->
+  <div id="separacao" class="tab-content active">
+    <h1>Separação de Caixas</h1>
+
+    <div class="form-group">
+      <label>Quantidades das notas</label>
+      <div class="notas-row">
+        <input type="number" class="nota-input" inputmode="numeric">
+        <span>+</span>
+        <input type="number" class="nota-input" inputmode="numeric">
+        <span>+</span>
+        <input type="number" class="nota-input" inputmode="numeric">
+      </div>
+      <button type="button" class="btn-yellow-small" onclick="limparNotas()">Limpar</button>
+    </div>
+
+    <div class="form-group">
+      <label for="sep-capacidade">Capacidade da caixa</label>
+      <input type="number" id="sep-capacidade" inputmode="numeric" placeholder="Ex.: 27">
+    </div>
+
+    <button type="button" class="btn-yellow-full" onclick="calcularSeparacao()">CALCULAR</button>
+
+    <div class="results-box" id="sep-results" style="display: none;">
+      <div class="result-main">Total de unidades: <span id="sep-total-unidades">0</span></div>
+      <div class="result-sub">Qtd. de caixas: <span id="sep-qtd-caixas">0</span></div>
+      <div class="result-sub">Qtd. de avulsos: <span id="sep-qtd-avulsos">0</span></div>
+    </div>
+
+    <button type="button" class="btn-yellow-small" onclick="proximoSeparacao()">PRÓXIMO</button>
+  </div>
+
+  <!-- ================= ABA 2: CONFERÊNCIA ================= -->
+  <div id="conferencia" class="tab-content">
+    <h1 style="text-transform: uppercase;">Conferência de Paletes</h1>
+
+    <div class="form-group">
+      <label for="conf-empilhadas">Caixas empilhadas (altura / linhas)</label>
+      <input type="number" id="conf-empilhadas" inputmode="numeric">
+    </div>
+
+    <div class="form-group">
+      <label for="conf-lastro">Caixas por linha (lastro)</label>
+      <input type="number" id="conf-lastro" inputmode="numeric">
+    </div>
+
+    <div class="form-group">
+      <label for="conf-unidades-caixa">Unidades dentro da caixa</label>
+      <input type="number" id="conf-unidades-caixa" inputmode="numeric">
+    </div>
+
+    <div class="form-group">
+      <label for="conf-caixas-avulsas">Caixas avulsas (linha incompleta)</label>
+      <input type="number" id="conf-caixas-avulsas" inputmode="numeric">
+    </div>
+
+    <div class="form-group">
+      <label for="conf-avulsos">Livros / kits avulsos</label>
+      <input type="number" id="conf-avulsos" inputmode="numeric">
+    </div>
+
+    <button type="button" class="btn-orange-full" onclick="calcularConferencia()">CALCULAR</button>
+
+    <div class="results-box">
+      <div class="result-main">Total de unidades: <span id="conf-total-unidades">0</span></div>
+      <div class="result-sub">Total de caixas: <span id="conf-total-caixas">0</span></div>
+      <div class="result-sub">Qtd. de avulsos: <span id="conf-qtd-avulsos">0</span></div>
+    </div>
+
+    <button type="button" class="btn-orange-small" onclick="limparConferencia()">LIMPAR / PRÓXIMO</button>
+  </div>
+
+  <script>
+    // Troca de Abas mantendo as cores originais de cada tela
+    function abrirAba(aba) {
+      const tabSep = document.getElementById('separacao');
+      const tabConf = document.getElementById('conferencia');
+      const btnSep = document.getElementById('btn-tab-sep');
+      const btnConf = document.getElementById('btn-tab-conf');
+
+      if (aba === 'separacao') {
+        tabSep.classList.add('active');
+        tabConf.classList.remove('active');
+        btnSep.className = 'tab-btn active-sep';
+        btnConf.className = 'tab-btn';
+      } else {
+        tabConf.classList.add('active');
+        tabSep.classList.remove('active');
+        btnConf.className = 'tab-btn active-conf';
+        btnSep.className = 'tab-btn';
+      }
+    }
+
+    // Lógica Aba 1: Separação
+    function limparNotas() {
+      document.querySelectorAll('.nota-input').forEach(input => input.value = '');
+    }
+
+    function calcularSeparacao() {
+      let totalUnidades = 0;
+      document.querySelectorAll('.nota-input').forEach(input => {
+        totalUnidades += Number(input.value) || 0;
+      });
+
+      const capacidade = Number(document.getElementById('sep-capacidade').value) || 0;
+      let caixas = 0;
+      let avulsos = 0;
+
+      if (capacidade > 0) {
+        caixas = Math.floor(totalUnidades / capacidade);
+        avulsos = totalUnidades % capacidade;
+      } else {
+        avulsos = totalUnidades;
+      }
+
+      document.getElementById('sep-total-unidades').textContent = totalUnidades;
+      document.getElementById('sep-qtd-caixas').textContent = caixas;
+      document.getElementById('sep-qtd-avulsos').textContent = avulsos;
+      document.getElementById('sep-results').style.display = 'block';
+    }
+
+    function proximoSeparacao() {
+      limparNotas();
+      document.getElementById('sep-capacidade').value = '';
+      document.getElementById('sep-results').style.display = 'none';
+      document.getElementById('sep-total-unidades').textContent = '0';
+      document.getElementById('sep-qtd-caixas').textContent = '0';
+      document.getElementById('sep-qtd-avulsos').textContent = '0';
+    }
+
+    // Lógica Aba 2: Conferência
+    function calcularConferencia() {
+      const empilhadas = Number(document.getElementById('conf-empilhadas').value) || 0;
+      const lastro = Number(document.getElementById('conf-lastro').value) || 0;
+      const unidadesPorCaixa = Number(document.getElementById('conf-unidades-caixa').value) || 0;
+      const caixasAvulsas = Number(document.getElementById('conf-caixas-avulsas').value) || 0;
+      const avulsos = Number(document.getElementById('conf-avulsos').value) || 0;
+
+      const totalCaixas = (empilhadas * lastro) + caixasAvulsas;
+      const totalUnidades = (totalCaixas * unidadesPorCaixa) + avulsos;
+
+      document.getElementById('conf-total-unidades').textContent = totalUnidades;
+      document.getElementById('conf-total-caixas').textContent = totalCaixas;
+      document.getElementById('conf-qtd-avulsos').textContent = avulsos;
+    }
+
+    function limparConferencia() {
+      document.getElementById('conf-empilhadas').value = '';
+      document.getElementById('conf-lastro').value = '';
+      document.getElementById('conf-unidades-caixa').value = '';
+      document.getElementById('conf-caixas-avulsas').value = '';
+      document.getElementById('conf-avulsos').value = '';
+      document.getElementById('conf-total-unidades').textContent = '0';
+      document.getElementById('conf-total-caixas').textContent = '0';
+      document.getElementById('conf-qtd-avulsos').textContent = '0';
+    }
+  </script>
+</body>
+</html>
